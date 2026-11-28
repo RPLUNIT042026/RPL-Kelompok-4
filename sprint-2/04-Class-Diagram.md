@@ -4,7 +4,7 @@
 
 ``` mermaid
 classDiagram
-    direction LR
+    direction RL
     class User {
         +int id
         +String username
