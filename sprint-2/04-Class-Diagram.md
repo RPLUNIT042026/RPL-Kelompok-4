@@ -1,4 +1,6 @@
-# Class Diagram
+<ins>
+<h1 align="center"> Class Diagram </h1>
+</ins>
 
 ## Visualisasi Diagram
 
@@ -76,10 +78,15 @@ classDiagram
    end
 ```
 
-## Ringkasan Kelas
+## Deskripsi Setiap Classes
+1. <b>User:</b> Merepresentasikan akun mahasiswa atau administrator yang menggunakan aplikasi BorrowMate.
+   -  Atribut Utama: `Id`, `Username`, `Email`, `PasswordHash`, `FullName`, `Nim`, `PhoneNumber`, `Role`, `isActive`, dan `CreatedAt`.
+   -  Operasi Utama: `Register()`, `Login()`, dan `LogOut()` untuk manajemen sesi autentikasi serta `updateProfile()` untuk memperbarui informasi profil pengguna.
 
-- **User:** Mengelola data akun pengguna, autentikasi (`register`, `login`, `logout`), dan pembaruan profil.
-- **Category:** Mengelompokkan barang pinjaman dan mendukung pengelolaan kategori.
-- **Item:** Merepresentasikan barang milik pengguna beserta detail kondisi, lokasi pengambilan, aturan peminjaman, ketersediaan, dan operasi CRUD.
-- **ItemImage:** Menyimpan daftar foto tiap barang, urutan tampil, dan penanda foto utama.
-- **CatalogService:** Menangani logika pencarian kata kunci, filter kategori, filter ketersediaan, dan detail katalog.
+2. <b>Category:</b> Berfungsi untuk mengelompokkan barang pinjaman berdasarkan jenisnya agar katalog mudah ditelusuri dan dimoderasi.
+   -  Atribut utama: `id`, `Name`, `slug` `description` dan `createdAt`.
+   -  Operasi Utama: `create()` `update()` `delete()` dan `listAll()` untuk pengelolaan daftar kategori
+  
+3. <b>Item:</b> Merupakan entitas yang merepresentasikan barang yang dipublikasikan ileh pemilik untuk dipinjamkan kepada mahasiswa lain.
+   -  Atribut Utama: `Id`, `OwnerId`, `CategoryId`, `Title`, `Description`, `Condition`, `PickupLocation`, `BorrowingRules`, `IsAvailable`, `CreatedAt`, dan `UpdatedAt`.
+   - Operasi Utama: `CreateItem()`, `UpdateItem()`, dan `DeleteItem()` untuk operasi CRUD barang; `TogglAvailability()` untuk mengatur status ketersediaan barang; serta `GetPrimaryImage()` untuk mengambil foto sampul utama barang di katalog.
