@@ -103,7 +103,7 @@ Status akhir (Selesai, Ditolak, Dibatalkan) tidak bisa kembali ke status sebelum
 
 <h2 align="center"><img src="assets/header-roadmap.svg" alt="Roadmap" width="100%"></h2>
 
-<img src="assets/roadmap.svg" alt="Sprint 1 (berjalan): repositori, profil kelompok, profil project, project charter. Sprint 2 (direncanakan): akun pengguna, CRUD barang, katalog, pencarian. Sprint 3 (direncanakan): pengajuan, pengecekan bentrok jadwal, persetujuan, status, serah-terima. Sprint 4 (direncanakan): riwayat, keterlambatan, ulasan, dashboard admin, pengujian, demo." width="100%">
+<img src="assets/roadmap.svg" alt="Sprint 1 (selesai): repositori, profil kelompok, profil project, project charter. Sprint 2 (berjalan): perancangan sistem dengan use case, activity, class, sequence, dan state machine diagram. Sprint 3 (direncanakan): akun dan peran pengguna, CRUD barang dan katalog, pencarian dan filter, pengajuan dan cek bentrok. Sprint 4 (direncanakan): persetujuan dan status, serah-terima dan pengembalian, riwayat, ulasan, admin, pengujian, demo." width="100%">
 
 > [!TIP]
 > Rencana Sprint 2 sampai 4 masih awal. Rinciannya ditetapkan saat Sprint Planning masing-masing sprint, mengikuti arahan dosen.
@@ -121,6 +121,20 @@ Status akhir (Selesai, Ditolak, Dibatalkan) tidak bisa kembali ke status sebelum
     <td align="center" width="33%"><a href="Sprint-1/profil-kelompok.md"><img src="assets/dokumen-kelompok.svg" alt="Profil Kelompok" width="100%"></a></td>
     <td align="center" width="33%"><a href="Sprint-1/profil-project.md"><img src="assets/dokumen-project.svg" alt="Profil Project" width="100%"></a></td>
     <td align="center" width="33%"><a href="Sprint-1/project-charter.md"><img src="assets/dokumen-charter.svg" alt="Project Charter" width="100%"></a></td>
+  </tr>
+</table>
+
+<img src="assets/divider.svg" alt="" width="100%" height="18">
+
+<h2 align="center"><img src="assets/header-dokumen-sprint2.svg" alt="Dokumen Sprint 2" width="100%"></h2>
+
+<table align="center">
+  <tr>
+    <td align="center" width="20%"><a href="Sprint-2/use-case-diagram.md"><img src="assets/dokumen-usecase.svg" alt="Use Case Diagram" width="100%"></a></td>
+    <td align="center" width="20%"><a href="Sprint-2/activity-diagram.md"><img src="assets/dokumen-activity.svg" alt="Activity Diagram" width="100%"></a></td>
+    <td align="center" width="20%"><a href="Sprint-2/class-diagram.md"><img src="assets/dokumen-class.svg" alt="Class Diagram" width="100%"></a></td>
+    <td align="center" width="20%"><a href="Sprint-2/sequence-diagram.md"><img src="assets/dokumen-sequence.svg" alt="Sequence Diagram" width="100%"></a></td>
+    <td align="center" width="20%"><a href="Sprint-2/state-machine-diagram.md"><img src="assets/dokumen-state.svg" alt="State Machine Diagram" width="100%"></a></td>
   </tr>
 </table>
 
