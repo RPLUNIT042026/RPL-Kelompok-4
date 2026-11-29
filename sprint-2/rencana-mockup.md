@@ -26,7 +26,7 @@ Dokumen ini merencanakan perancangan antarmuka (mockup) BorrowMate: halaman apa 
 
 Tautan berkas Figma: `[isi setelah dibuat]`
 
-## 3. Gaya Visual
+## 3. Gaya Visual[Rencana]
 
 Tema: **cozy minimalis** dengan warna yang menenangkan, selaras dengan README repositori.
 
