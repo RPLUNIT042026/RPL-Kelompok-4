@@ -1,0 +1,49 @@
+@startuml UC-04-cari-barang
+title Activity Diagram UC-04 Cari Barang
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #E8F1FA
+skinparam ActivityDiamondBorderColor #333333
+skinparam ActivityDiamondBackgroundColor #E8F1FA
+skinparam ActivityBarColor #000000
+skinparam swimlaneBorderColor #333333
+skinparam swimlaneBorderThickness 1.5
+|Peminjam|
+start
+:Membuka halaman katalog;
+|Sistem|
+:Meminta daftar barang tersedia;
+|Database|
+:Mengambil barang berstatus Tersedia;
+|Sistem|
+:Menampilkan daftar barang;
+|Peminjam|
+:Memasukkan kata kunci pencarian;
+|Sistem|
+:Mengirim kueri pencarian;
+|Database|
+:Mencari barang berdasarkan kata kunci;
+|Sistem|
+if (Ada barang yang cocok?) then (ya)
+  :Menampilkan daftar hasil pencarian;
+else (tidak)
+  :Menampilkan pesan barang tidak ditemukan;
+endif
+|Peminjam|
+if (Menyaring berdasarkan kategori?) then (ya)
+  :Memilih kategori;
+  note right: extend UC-16 Filter Kategori
+  |Sistem|
+  :Meneruskan kategori terpilih;
+  |Database|
+  :Mengambil barang pada kategori tersebut;
+  |Sistem|
+  :Memperbarui daftar hasil;
+  |Peminjam|
+else (tidak)
+endif
+:Melihat hasil pencarian;
+stop
+@enduml

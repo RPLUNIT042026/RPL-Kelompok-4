@@ -1,0 +1,56 @@
+@startuml UC-10-kelola-barang
+title Activity Diagram UC-10 Kelola Barang
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #E8F1FA
+skinparam ActivityDiamondBorderColor #333333
+skinparam ActivityDiamondBackgroundColor #E8F1FA
+skinparam ActivityBarColor #000000
+skinparam swimlaneBorderColor #333333
+skinparam swimlaneBorderThickness 1.5
+|Pemilik|
+start
+:Membuka halaman Barang saya;
+|Sistem|
+:Menampilkan daftar barang milik pemilik;
+|Pemilik|
+:Memilih aksi kelola barang;
+switch (Aksi yang dipilih?)
+case (Tambah atau ubah)
+  |Sistem|
+  :Menampilkan formulir barang;
+  repeat
+    |Pemilik|
+    :Mengisi nama, kategori, deskripsi, kondisi, lokasi, aturan, dan foto;
+    :Menyimpan data;
+    |Sistem|
+    :Memvalidasi kelengkapan data serta format dan ukuran foto;
+  backward :Menandai kolom yang kurang dan menolak foto tidak sesuai;
+  repeat while (Data belum lengkap atau foto tidak sesuai?) is (ya) not (tidak)
+  |Database|
+  :Menyimpan data barang dan foto;
+  |Sistem|
+  :Menampilkan barang pada daftar milik pemilik;
+case (Hapus)
+  |Pemilik|
+  :Memilih Hapus dan mengonfirmasi;
+  |Sistem|
+  :Meminta status peminjaman barang;
+  |Database|
+  :Memeriksa apakah barang sedang dipinjam;
+  |Sistem|
+  if (Barang sedang dipinjam?) then (ya)
+    :Menolak penghapusan dan menampilkan pemberitahuan;
+  else (tidak)
+    |Database|
+    :Menghapus barang beserta foto-fotonya;
+    |Sistem|
+    :Menampilkan konfirmasi barang terhapus;
+  endif
+endswitch
+|Pemilik|
+:Melihat hasil pengelolaan barang;
+stop
+@enduml

@@ -1,0 +1,44 @@
+@startuml UC-06-ajukan-peminjaman
+title Activity Diagram UC-06 Ajukan Peminjaman
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #E8F1FA
+skinparam ActivityDiamondBorderColor #333333
+skinparam ActivityDiamondBackgroundColor #E8F1FA
+skinparam ActivityBarColor #000000
+skinparam swimlaneBorderColor #333333
+skinparam swimlaneBorderThickness 1.5
+|Peminjam|
+start
+:Membuka detail barang;
+:Memilih Ajukan Pinjam;
+|Sistem|
+:Menampilkan formulir pengajuan;
+repeat
+  |Peminjam|
+  :Mengisi tanggal pinjam, tanggal kembali, dan catatan;
+  :Mengirim formulir;
+  |Sistem|
+  :Memvalidasi tanggal (kembali setelah pinjam, maksimal 7 hari);
+  |Database|
+  :Memeriksa bentrok jadwal pada periode yang diminta;
+  |Sistem|
+backward :Menampilkan pesan tanggal tidak valid atau jadwal bentrok;
+repeat while (Tanggal tidak valid atau jadwal bentrok?) is (ya) not (tidak)
+|Database|
+:Menyimpan pengajuan dengan status Diajukan;
+|Sistem|
+fork
+  :Menampilkan konfirmasi pengajuan;
+  |Peminjam|
+  :Melihat status Diajukan;
+fork again
+  |Sistem|
+  :Mengirim pemberitahuan pengajuan;
+  |Pemilik|
+  :Menerima pemberitahuan pengajuan;
+end fork
+stop
+@enduml

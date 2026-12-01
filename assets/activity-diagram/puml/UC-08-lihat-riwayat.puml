@@ -1,0 +1,40 @@
+@startuml UC-08-lihat-riwayat
+title Activity Diagram UC-08 Lihat Riwayat Peminjaman
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #E8F1FA
+skinparam ActivityDiamondBorderColor #333333
+skinparam ActivityDiamondBackgroundColor #E8F1FA
+skinparam ActivityBarColor #000000
+skinparam swimlaneBorderColor #333333
+skinparam swimlaneBorderThickness 1.5
+|Pengguna|
+start
+:Membuka halaman riwayat peminjaman;
+|Sistem|
+:Meminta transaksi milik pengguna;
+|Database|
+:Mengambil transaksi sebagai peminjam atau pemilik beserta status;
+|Sistem|
+if (Ada transaksi?) then (ya)
+  :Menampilkan daftar transaksi dengan lencana status;
+  |Pengguna|
+  if (Membuka salah satu transaksi?) then (ya)
+    :Memilih transaksi;
+    |Sistem|
+    :Meminta detail transaksi;
+    |Database|
+    :Mengambil riwayat perubahan status;
+    |Sistem|
+    :Menampilkan detail dan garis waktu status;
+    |Pengguna|
+  else (tidak)
+  endif
+else (tidak)
+  :Menampilkan pesan daftar kosong;
+endif
+:Melihat informasi yang ditampilkan;
+stop
+@enduml

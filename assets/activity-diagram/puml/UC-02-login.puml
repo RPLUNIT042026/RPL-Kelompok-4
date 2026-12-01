@@ -1,0 +1,39 @@
+@startuml UC-02-login
+title Activity Diagram UC-02 Login
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #E8F1FA
+skinparam ActivityDiamondBorderColor #333333
+skinparam ActivityDiamondBackgroundColor #E8F1FA
+skinparam ActivityBarColor #000000
+skinparam swimlaneBorderColor #333333
+skinparam swimlaneBorderThickness 1.5
+|Pengguna|
+start
+:Membuka halaman login;
+|Sistem|
+:Menampilkan formulir login;
+repeat
+  |Pengguna|
+  :Mengisi NIM atau email dan kata sandi;
+  :Menekan tombol Masuk;
+  |Sistem|
+  :Memvalidasi isian;
+  |Database|
+  :Mencari akun dan mencocokkan hash kata sandi;
+  |Sistem|
+backward :Menampilkan pesan data salah;
+repeat while (Data tidak cocok?) is (ya) not (tidak)
+if (Akun dinonaktifkan admin?) then (ya)
+  :Menolak login;
+  :Menampilkan pemberitahuan akun dinonaktifkan;
+else (tidak)
+  :Membuat sesi pengguna;
+  :Menampilkan halaman utama;
+endif
+|Pengguna|
+:Melihat hasil login;
+stop
+@enduml

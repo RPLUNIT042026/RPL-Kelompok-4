@@ -1,0 +1,38 @@
+@startuml UC-01-registrasi
+title Activity Diagram UC-01 Registrasi
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #E8F1FA
+skinparam ActivityDiamondBorderColor #333333
+skinparam ActivityDiamondBackgroundColor #E8F1FA
+skinparam ActivityBarColor #000000
+skinparam swimlaneBorderColor #333333
+skinparam swimlaneBorderThickness 1.5
+|Calon Pengguna|
+start
+:Membuka halaman registrasi;
+|Sistem|
+:Menampilkan formulir registrasi;
+repeat
+  |Calon Pengguna|
+  :Mengisi nama lengkap, NIM, email, dan kata sandi;
+  :Menekan tombol Daftar;
+  |Sistem|
+  :Memvalidasi format isian dan NIM;
+  |Database|
+  :Memeriksa NIM dan email belum terdaftar;
+  |Sistem|
+backward :Menampilkan pesan kesalahan pada isian;
+repeat while (Isian tidak valid atau sudah terdaftar?) is (ya) not (tidak)
+:Mengubah kata sandi menjadi hash;
+|Database|
+:Menyimpan akun pengguna baru;
+|Sistem|
+:Menampilkan pesan registrasi berhasil;
+:Mengarahkan ke halaman login;
+|Calon Pengguna|
+:Melihat halaman login;
+stop
+@enduml

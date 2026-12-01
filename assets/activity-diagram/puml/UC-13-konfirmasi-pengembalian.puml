@@ -1,1 +1,40 @@
-
+@startuml UC-13-konfirmasi-pengembalian
+title Activity Diagram UC-13 Konfirmasi Pengembalian
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #E8F1FA
+skinparam ActivityDiamondBorderColor #333333
+skinparam ActivityDiamondBackgroundColor #E8F1FA
+skinparam ActivityBarColor #000000
+skinparam swimlaneBorderColor #333333
+skinparam swimlaneBorderThickness 1.5
+|Pemilik|
+start
+:Membuka peminjaman yang sedang berjalan;
+:Memeriksa barang yang diterima kembali;
+if (Barang rusak atau tidak lengkap?) then (ya)
+  :Mengisi catatan kondisi;
+else (tidak)
+endif
+:Memilih Konfirmasi Pengembalian;
+|Sistem|
+:Mencatat tanggal pengembalian;
+if (Tanggal kembali sudah lewat?) then (ya)
+  :Menandai peminjaman sebagai terlambat;
+else (tidak)
+endif
+fork
+  |Database|
+  :Menyimpan tanggal pengembalian dan status peminjaman Selesai;
+fork again
+  |Database|
+  :Mengubah status barang menjadi Tersedia;
+end fork
+|Sistem|
+:Menampilkan konfirmasi pengembalian berhasil;
+|Pemilik|
+:Melihat transaksi berstatus Selesai;
+stop
+@enduml

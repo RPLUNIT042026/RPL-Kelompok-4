@@ -1,0 +1,62 @@
+@startuml UC-11-setujui-atau-tolak
+title Activity Diagram UC-11 Setujui atau Tolak Permintaan
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #E8F1FA
+skinparam ActivityDiamondBorderColor #333333
+skinparam ActivityDiamondBackgroundColor #E8F1FA
+skinparam ActivityBarColor #000000
+skinparam swimlaneBorderColor #333333
+skinparam swimlaneBorderThickness 1.5
+|Pemilik|
+start
+:Membuka daftar permintaan masuk;
+|Sistem|
+:Meminta permintaan berstatus Diajukan;
+|Database|
+:Mengambil permintaan Diajukan untuk barang pemilik;
+|Sistem|
+:Menampilkan daftar permintaan masuk;
+|Pemilik|
+:Memilih satu permintaan dan melihat detailnya;
+if (Keputusan pemilik?) then (Setujui)
+  |Sistem|
+  :Memeriksa ulang bentrok jadwal;
+  |Database|
+  :Memeriksa permintaan lain yang sudah disetujui pada periode sama;
+  |Sistem|
+  if (Jadwal masih bebas?) then (ya)
+    |Database|
+    :Mengubah status menjadi Disetujui;
+    |Sistem|
+    fork
+      :Menampilkan hasil persetujuan;
+      |Pemilik|
+      :Melihat status Disetujui;
+    fork again
+      |Sistem|
+      :Mengirim pemberitahuan persetujuan;
+      |Peminjam|
+      :Menerima pemberitahuan persetujuan;
+    end fork
+  else (tidak)
+    :Menolak persetujuan dan menampilkan pesan jadwal sudah terisi;
+    |Pemilik|
+    :Membaca pesan penolakan persetujuan;
+  endif
+else (Tolak)
+  |Pemilik|
+  :Mengisi alasan penolakan (opsional);
+  |Sistem|
+  :Memproses penolakan;
+  |Database|
+  :Mengubah status menjadi Ditolak dan menyimpan alasan;
+  |Sistem|
+  :Mengirim pemberitahuan penolakan;
+  |Peminjam|
+  :Menerima pemberitahuan penolakan;
+endif
+stop
+@enduml

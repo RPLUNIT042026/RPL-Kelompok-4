@@ -1,0 +1,34 @@
+@startuml UC-05-lihat-detail-barang
+title Activity Diagram UC-05 Lihat Detail Barang
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #E8F1FA
+skinparam ActivityDiamondBorderColor #333333
+skinparam ActivityDiamondBackgroundColor #E8F1FA
+skinparam ActivityBarColor #000000
+skinparam swimlaneBorderColor #333333
+skinparam swimlaneBorderThickness 1.5
+|Peminjam|
+start
+:Memilih barang dari katalog;
+|Sistem|
+:Meminta data detail barang;
+|Database|
+:Mengambil data barang, foto, dan pemilik;
+|Sistem|
+if (Barang ditemukan?) then (ya)
+  :Menampilkan foto, kondisi, lokasi, aturan, dan data pemilik;
+  if (Peminjam adalah pemilik barang?) then (ya)
+    :Menyembunyikan tombol Ajukan Pinjam;
+  else (tidak)
+    :Menampilkan tombol Ajukan Pinjam;
+  endif
+else (tidak)
+  :Menampilkan pesan barang tidak tersedia;
+endif
+|Peminjam|
+:Membaca informasi yang ditampilkan;
+stop
+@enduml
