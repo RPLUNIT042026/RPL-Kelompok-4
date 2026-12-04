@@ -5,7 +5,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = "ganti-ini-di-produksi-jangan-dipakai-apa-adanya"
 DEBUG = True
-ALLOWED_HOSTS = ["127.0.0.1", "localhost", "testserver"]
+ALLOWED_HOSTS = ["127.0.0.1", "localhost", "testserver", "onrender.com"]
 
 INSTALLED_APPS = [
     "django.contrib.auth",
