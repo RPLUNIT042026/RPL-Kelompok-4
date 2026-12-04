@@ -1,0 +1,63 @@
+{% extends "core/base.html" %}
+{% load ui %}
+{% block title %}Katalog barang{% endblock %}
+{% block content %}
+<section class="bm-hero p-5 sm:p-7">
+  <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+    <div class="space-y-2">
+      <span class="bm-header-badge">{% icon "sparkles" "h-4 w-4" %}Berbagi perlengkapan kampus</span>
+      <h1 class="page-title">Katalog barang</h1>
+      <p class="muted max-w-xl">Pinjam kamera, kalkulator, lampu belajar, hingga perlengkapan acara dari sesama mahasiswa dengan mudah dan aman.</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <a href="{% url 'item_create' %}" class="btn bm-hero-cta">{% icon "plus" %}Tawarkan barang</a>
+    </div>
+  </div>
+</section>
+
+<form method="get" action="{% url 'catalog' %}" role="search" data-catalog-form class="card mt-6 grid gap-4 p-4 sm:p-5 md:grid-cols-12 md:items-start">
+  <div class="md:col-span-5">
+    <label for="q" class="field-label">Cari barang</label>
+    <input id="q" name="q" type="search" value="{{ q }}" placeholder="Contoh: tripod, kalkulator" class="field-input" aria-describedby="q-help">
+    <p id="q-help" class="field-help">Cari berdasarkan nama atau deskripsi.</p>
+  </div>
+  <div class="md:col-span-3">
+    <label for="kategori" class="field-label">Kategori</label>
+    <select id="kategori" name="kategori" class="field-input">
+      <option value="">Semua kategori</option>
+      {% for c in categories %}<option value="{{ c.id }}"{% if c.id == category %} selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="md:col-span-2 md:pt-9">
+    <label class="flex min-h-11 cursor-pointer items-center gap-3 text-base font-medium">
+      <input type="checkbox" name="tersedia" value="1" class="h-6 w-6 shrink-0 accent-pine"{% if only_available %} checked{% endif %}>
+      Hanya yang tersedia
+    </label>
+  </div>
+  <div class="md:col-span-2 md:pt-8">
+    <button type="submit" class="btn btn-primary btn-block">{% icon "search" %}Cari</button>
+  </div>
+</form>
+
+<nav aria-label="Filter cepat kategori" class="mt-4 flex flex-wrap gap-2">
+  <a href="{% url 'catalog' %}{% if q or only_available %}?q={{ q|urlencode }}{% if only_available %}&tersedia=1{% endif %}{% endif %}" class="pill bm-pill-sm"{% if not category %} aria-current="true"{% endif %}>Semua</a>
+  {% for c in categories %}
+  <a href="?kategori={{ c.id }}{% if q %}&q={{ q|urlencode }}{% endif %}{% if only_available %}&tersedia=1{% endif %}" class="pill bm-pill-sm"{% if c.id == category %} aria-current="true"{% endif %}>{{ c.name }}</a>
+  {% endfor %}
+</nav>
+
+<div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+  <p class="text-sm font-medium text-pine-soft" role="status">Menampilkan {{ items|length }} barang</p>
+  {% if has_filter %}<a href="{% url 'catalog' %}" class="btn btn-link">Hapus filter</a>{% endif %}
+</div>
+
+{% if items %}
+<ul class="mt-4 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+  {% for item in items %}<li>{% include "core/_item_card.html" with item=item %}</li>{% endfor %}
+</ul>
+{% else %}
+<div class="mt-4">
+  {% include "core/_empty.html" with icon_name="search" title="Barang tidak ditemukan" text="Tidak ada barang yang cocok dengan pencarian atau filter ini. Coba kata kunci lain atau hapus filter." link_name="catalog" link_label="Hapus filter" %}
+</div>
+{% endif %}
+{% endblock %}

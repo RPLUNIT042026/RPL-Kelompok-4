@@ -1,0 +1,49 @@
+{% extends "core/base.html" %}
+{% load ui %}
+{% block title %}Profil saya{% endblock %}
+{% block content %}
+<h1 class="page-title">Profil saya</h1>
+
+<div class="mt-6 grid gap-6 lg:grid-cols-3 lg:items-start">
+  <section class="card space-y-5 p-5 sm:p-7 lg:col-span-2" aria-labelledby="h-data">
+    <div class="flex items-center gap-4">
+      <span class="flex h-16 w-16 items-center justify-center rounded-full border-2 border-pine bg-sage font-serif text-xl font-bold" aria-hidden="true">{{ initials }}</span>
+      <div>
+        <h2 id="h-data" class="section-title">{{ form.full_name }}</h2>
+        <p class="text-sm text-pine-soft">NIM {{ form.nim }}</p>
+      </div>
+    </div>
+    {% if errors %}
+    <div class="alert alert-error" role="alert">{% icon "alert-triangle" "h-6 w-6" %}<p class="font-medium">Periksa kembali isian yang ditandai di bawah.</p></div>
+    {% endif %}
+    <form method="post" novalidate class="space-y-5">
+      {% csrf_token %}
+      {% include "core/_field.html" with id="full_name" name="full_name" label="Nama lengkap" type="text" value=form.full_name error=errors.full_name autocomplete="name" required="1" %}
+      {% include "core/_field.html" with id="email" name="email" label="Email" type="email" value=form.email error=errors.email autocomplete="email" required="1" %}
+      {% include "core/_field.html" with id="phone_number" name="phone_number" label="Nomor telepon" type="tel" value=form.phone_number help="Opsional. Hanya dibagikan setelah pengajuan disetujui." autocomplete="tel" %}
+      <p class="rounded-xl bg-mist px-4 py-3 text-sm">NIM tidak dapat diubah. Hubungi admin bila ada kesalahan.</p>
+      <button type="submit" class="btn btn-primary">Simpan perubahan</button>
+    </form>
+  </section>
+
+  <div class="space-y-6">
+    <section class="card space-y-4 p-5" aria-labelledby="h-ulasan">
+      <h2 id="h-ulasan" class="section-title">Ringkasan ulasan</h2>
+      <p class="flex items-center gap-2 text-lg font-bold">{% icon "star" "h-6 w-6" %}{{ rating_avg }} dari 5 <span class="text-sm font-normal text-pine-soft">({{ rating_count }} ulasan)</span></p>
+      <ul class="space-y-3">
+        {% for r in reviews %}
+        <li class="rounded-xl bg-mist p-3 text-sm">
+          <p class="font-semibold">{{ r.from_name }} · Nilai {{ r.rating }} dari 5</p>
+          <p class="text-pine-soft">{{ r.text }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section class="card space-y-3 p-5" aria-label="Pintasan akun">
+      <a href="{% url 'history' %}" class="btn btn-secondary btn-block">{% icon "list" %}Riwayat transaksi</a>
+      {% if current_user.is_admin %}<a href="{% url 'admin_dashboard' %}" class="btn btn-secondary btn-block">{% icon "shield" %}Panel admin</a>{% endif %}
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="btn btn-warn btn-block">{% icon "log-out" %}Keluar</button></form>
+    </section>
+  </div>
+</div>
+{% endblock %}

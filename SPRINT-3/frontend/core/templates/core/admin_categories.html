@@ -1,0 +1,73 @@
+{% extends "core/base.html" %}
+{% load ui %}
+{% block title %}Kelola kategori{% endblock %}
+{% block content %}
+<h1 class="page-title">Kelola kategori</h1>
+<div class="mt-4">{% include "core/_admin_tabs.html" with admin_tab=admin_tab %}</div>
+
+<section class="card mt-6 space-y-4 p-5 sm:p-7" aria-labelledby="h-tambah">
+  <h2 id="h-tambah" class="section-title">Tambah kategori</h2>
+  <form method="post" novalidate class="grid gap-4 md:grid-cols-12 md:items-start">
+    {% csrf_token %}
+    <div class="md:col-span-4">{% include "core/_field.html" with id="name" name="name" label="Nama kategori" type="text" value=form.name error=errors.name required="1" %}</div>
+    <div class="md:col-span-6">{% include "core/_field.html" with id="description" name="description" label="Deskripsi" type="text" value=form.description help="Opsional" %}</div>
+    <div class="md:col-span-2 md:pt-8"><button type="submit" class="btn btn-primary btn-block">{% icon "plus" %}Tambah</button></div>
+  </form>
+</section>
+
+<section class="card mt-6 overflow-hidden" aria-label="Daftar kategori">
+  <div class="relative overflow-x-auto">
+    <table class="table-base">
+      <caption class="sr-only">Daftar kategori barang</caption>
+      <thead><tr><th scope="col">Kategori</th><th scope="col">Deskripsi</th><th scope="col">Barang</th><th scope="col"><span class="sr-only">Aksi</span></th></tr></thead>
+      <tbody>
+        {% for c in categories %}
+        <tr>
+          <th scope="row">{{ c.name }}<span class="block text-sm font-normal text-pine-soft">{{ c.slug }}</span></th>
+          <td class="min-w-56 text-pine-soft">{{ c.description }}</td>
+          <td>{{ c.item_count }}</td>
+          <td>
+            <div class="flex flex-wrap justify-end gap-2">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-edit-category
+                data-action="{% url 'category_update' c.id %}"
+                data-name="{{ c.name }}"
+                data-description="{{ c.description }}"
+              >{% icon "pencil" %}Ubah<span class="sr-only"> {{ c.name }}</span></button>
+              {% if c.item_count %}
+              <span class="btn btn-disabled" aria-disabled="true">{% icon "trash" %}Hapus<span class="sr-only"> {{ c.name }} (tidak bisa, masih ada barang)</span></span>
+              {% else %}
+              <form method="post" action="{% url 'category_delete' c.id %}" data-confirm="Hapus kategori ini?">{% csrf_token %}<button type="submit" class="btn btn-warn">{% icon "trash" %}Hapus<span class="sr-only"> {{ c.name }}</span></button></form>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<dialog id="bm-category-dialog" class="bm-dialog" aria-labelledby="bm-cat-title">
+  <form id="bm-category-form" method="post" class="space-y-4 p-6">
+    {% csrf_token %}
+    <div class="flex items-center justify-between gap-2">
+      <h2 id="bm-cat-title" class="section-title">Ubah kategori</h2>
+      <button type="button" id="bm-cat-cancel" class="bm-alert-close" aria-label="Tutup modal">{% icon "x" "h-4 w-4" %}</button>
+    </div>
+    <div>
+      <label for="bm-cat-name" class="field-label">Nama kategori <span aria-hidden="true">*</span></label>
+      <input id="bm-cat-name" name="name" type="text" required class="field-input">
+    </div>
+    <div>
+      <label for="bm-cat-desc" class="field-label">Deskripsi</label>
+      <input id="bm-cat-desc" name="description" type="text" class="field-input" placeholder="Opsional">
+    </div>
+    <div class="flex justify-end gap-2 pt-2">
+      <button type="submit" class="btn btn-primary">Simpan perubahan</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}

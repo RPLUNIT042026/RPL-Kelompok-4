@@ -1,0 +1,7 @@
+{% load ui %}{# Parameter: icon_name, title, text, link_name (nama URL), link_label #}
+<div class="card flex flex-col items-center gap-3 px-6 py-12 text-center">
+  <span class="text-pine-soft">{% icon icon_name "h-12 w-12" %}</span>
+  <h2 class="section-title">{{ title }}</h2>
+  <p class="max-w-md text-pine-soft">{{ text }}</p>
+  {% if link_name %}<a href="{% url link_name %}" class="btn btn-secondary mt-2">{{ link_label }}</a>{% endif %}
+</div>
