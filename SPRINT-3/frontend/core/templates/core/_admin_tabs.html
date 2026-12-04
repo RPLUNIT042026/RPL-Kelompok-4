@@ -1,0 +1,6 @@
+{# Parameter: admin_tab #}
+<nav aria-label="Menu admin" class="flex flex-wrap gap-2">
+  <a class="pill" href="{% url 'admin_dashboard' %}"{% if admin_tab == "dashboard" %} aria-current="true"{% endif %}>Ringkasan</a>
+  <a class="pill" href="{% url 'admin_categories' %}"{% if admin_tab == "kategori" %} aria-current="true"{% endif %}>Kategori</a>
+  <a class="pill" href="{% url 'admin_moderation' %}"{% if admin_tab == "moderasi" %} aria-current="true"{% endif %}>Moderasi</a>
+</nav>

@@ -1,0 +1,75 @@
+{% extends "core/base.html" %}
+{% load ui %}
+{% block title %}Detail transaksi{% endblock %}
+{% block content %}
+<a href="{% url 'my_requests' %}" class="btn btn-link -ml-2">{% icon "arrow-left" %}Kembali ke peminjaman saya</a>
+
+<div class="mt-2 flex flex-wrap items-center gap-3">
+  <h1 class="page-title">Detail transaksi</h1>
+  {% status_badge tx.status %}{% if tx.is_late %}{% late_flag %}{% endif %}
+</div>
+
+{% if demo_mode %}
+<p class="mt-3 flex flex-wrap items-center gap-2 text-sm text-pine-soft">
+  <span>Mode demo, lihat sebagai:</span>
+  <a class="pill" href="?sebagai=pemilik"{% if role == "pemilik" %} aria-current="true"{% endif %}>Pemilik</a>
+  <a class="pill" href="?sebagai=peminjam"{% if role == "peminjam" %} aria-current="true"{% endif %}>Peminjam</a>
+</p>
+{% endif %}
+
+<div class="mt-6 grid gap-6 lg:grid-cols-3 lg:items-start">
+  <section class="card space-y-5 p-5 sm:p-7 lg:order-2" aria-labelledby="h-aksi">
+    <h2 id="h-aksi" class="section-title">Aksi</h2>
+    <p class="text-sm text-pine-soft">Anda melihat sebagai <strong class="text-pine">{{ role }}</strong>.</p>
+    {% if actions %}
+    <div class="flex flex-col gap-3">
+      {% for a in actions %}
+        {% if a.kind == "link" %}
+        <a href="{% url 'review_create' tx.id %}" class="btn btn-primary">{% icon "star" %}{{ a.label }}</a>
+        {% else %}
+        <form method="post" action="{% url 'transaction_action' tx.id a.key %}"{% if a.style == "warn" %} data-confirm="Lanjutkan: {{ a.label }}?"{% endif %}>
+          {% csrf_token %}
+          <button type="submit" class="btn btn-{{ a.style }} btn-block">{{ a.label }}</button>
+        </form>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if action_note %}<p class="alert alert-info">{% icon "info" "h-6 w-6" %}<span>{{ action_note }}</span></p>{% endif %}
+  </section>
+
+  <div class="space-y-6 lg:order-1 lg:col-span-2">
+    <section class="card space-y-4 p-5 sm:p-7" aria-labelledby="h-ringkasan">
+      <h2 id="h-ringkasan" class="section-title">Ringkasan</h2>
+      <div class="flex items-center gap-4">
+        <div class="photo-ph h-16 w-16 shrink-0 rounded-xl" aria-hidden="true">{% icon "image" "h-6 w-6" %}</div>
+        <div>
+          <p class="text-lg font-bold">{{ tx.item.title }}</p>
+          <p class="text-sm text-pine-soft">{{ tx.item.pickup_location }}</p>
+        </div>
+      </div>
+      <dl class="grid gap-4 sm:grid-cols-2">
+        <div><dt class="text-sm text-pine-soft">Pemilik</dt><dd class="font-medium">{{ tx.owner.full_name }}</dd></div>
+        <div><dt class="text-sm text-pine-soft">Peminjam</dt><dd class="font-medium">{{ tx.borrower.full_name }}</dd></div>
+        <div><dt class="text-sm text-pine-soft">Periode</dt><dd class="font-medium">{{ tx.period }}</dd></div>
+        <div><dt class="text-sm text-pine-soft">Tujuan</dt><dd class="font-medium">{{ tx.purpose }}</dd></div>
+      </dl>
+    </section>
+
+    <section class="card p-5 sm:p-7" aria-labelledby="h-riwayat">
+      <h2 id="h-riwayat" class="section-title">Riwayat status</h2>
+      <ol class="mt-4 space-y-4">
+        {% for e in events %}
+        <li class="flex items-start gap-3">
+          {% if e.done %}<span class="text-pine">{% icon "check-circle" "h-6 w-6" %}</span>{% else %}<span class="text-pine-border">{% icon "clock" "h-6 w-6" %}</span>{% endif %}
+          <div>
+            <p class="{% if e.done %}font-bold{% else %}text-pine-soft{% endif %}">{{ e.label }}</p>
+            <p class="text-sm text-pine-soft">{{ e.date }}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+  </div>
+</div>
+{% endblock %}

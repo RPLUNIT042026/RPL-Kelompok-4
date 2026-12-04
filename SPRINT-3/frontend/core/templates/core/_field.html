@@ -1,0 +1,16 @@
+{% load ui %}{# Parameter: id, name, label, type, value, help, error, required, placeholder, rows, options, autocomplete #}
+<div>
+  <label for="{{ id }}" class="field-label">{{ label }}{% if required %} <span class="font-normal text-pine-soft">(wajib)</span>{% endif %}</label>
+  {% if type == "textarea" %}
+  <textarea id="{{ id }}" name="{{ name }}" rows="{{ rows|default:4 }}" class="field-input{% if error %} field-input-error{% endif %}"{% if placeholder %} placeholder="{{ placeholder }}"{% endif %}{% if required %} required{% endif %}{% if error %} aria-invalid="true"{% endif %} aria-describedby="{% if help %}{{ id }}-help{% endif %}{% if error %} {{ id }}-error{% endif %}">{{ value|default:"" }}</textarea>
+  {% elif type == "select" %}
+  <select id="{{ id }}" name="{{ name }}" class="field-input{% if error %} field-input-error{% endif %}"{% if required %} required{% endif %}{% if error %} aria-invalid="true"{% endif %} aria-describedby="{% if help %}{{ id }}-help{% endif %}{% if error %} {{ id }}-error{% endif %}">
+    <option value="">{{ placeholder|default:"Pilih salah satu" }}</option>
+    {% for o in options %}<option value="{{ o }}"{% if o == value %} selected{% endif %}>{{ o }}</option>{% endfor %}
+  </select>
+  {% else %}
+  <input id="{{ id }}" name="{{ name }}" type="{{ type|default:'text' }}" value="{{ value|default:'' }}" class="field-input{% if error %} field-input-error{% endif %}"{% if placeholder %} placeholder="{{ placeholder }}"{% endif %}{% if autocomplete %} autocomplete="{{ autocomplete }}"{% endif %}{% if required %} required{% endif %}{% if error %} aria-invalid="true"{% endif %} aria-describedby="{% if help %}{{ id }}-help{% endif %}{% if error %} {{ id }}-error{% endif %}">
+  {% endif %}
+  {% if help %}<p id="{{ id }}-help" class="field-help">{{ help }}</p>{% endif %}
+  {% if error %}<p id="{{ id }}-error" class="field-error">{% icon "alert-circle" "h-5 w-5" %}<span>{{ error }}</span></p>{% endif %}
+</div>

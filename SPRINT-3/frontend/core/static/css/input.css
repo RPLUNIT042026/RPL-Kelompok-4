@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* Sumber class: template, JS, dan data tampilan Python */
+@source "../../templates";
+@source "../js";
+@source "../../ui_data.py";
+
+/* ===== Palet BorrowMate (cozy minimalis) =====
+   Kontras dihitung terhadap WCAG 2.2 AA (teks 4,5:1; komponen non-teks 3:1).
+   - Pine / Pine-soft: teks. Sage, Lake: HANYA latar dan aksen (tidak untuk teks kecil).
+   - Lake-dark dan Pine-border adalah token turunan agar tautan dan garis tepi lolos kontras. */
+@theme {
+  --color-pine: #2E4A42;
+  --color-pine-soft: #586F67;
+  --color-pine-border: #6E8F80;
+  --color-sage: #9DB8AA;
+  --color-lake: #8FB0C2;
+  --color-lake-dark: #3B6379;
+  --color-mist: #E6EEEA;
+  --color-sand: #F8E4D9;
+
+  /* Lencana status transaksi */
+  --color-status-diajukan: #F9F1D2;
+  --color-status-disetujui: #DCE7EE;
+  --color-status-dipinjam: #9DB8AA;
+  --color-status-menunggu: #F3F0FA;
+  --color-status-selesai: #B7D0C2;
+  --color-status-tutup: #F8E4D9;
+
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  /* Indikator fokus jelas (WCAG 2.4.7) */
+  :focus-visible { outline: 3px solid var(--color-pine); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8; }
+  .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-pine; }
+
+  .page-title { @apply font-serif text-3xl font-bold leading-tight text-pine md:text-4xl; }
+  .section-title { @apply font-serif text-xl font-bold leading-snug text-pine; }
+  .muted { @apply text-pine-soft; }
+
+  /* Tombol: tinggi minimal 44 px (WCAG 2.5.8) */
+  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 px-5 py-2 text-base font-semibold leading-6 no-underline transition-colors; }
+  .btn-primary { @apply border-pine bg-sage text-pine hover:bg-[#B4CBBE]; }
+  .btn-secondary { @apply border-pine-border bg-white text-pine hover:bg-mist; }
+  .btn-warn { @apply border-pine bg-sand text-pine hover:bg-[#FBEDE4]; }
+  .btn-link { @apply border-transparent bg-transparent px-2 text-lake-dark underline underline-offset-4 hover:bg-white/70; }
+  .btn-disabled { @apply cursor-not-allowed border-pine-border/40 bg-mist text-pine-soft; }
+  .btn-block { @apply w-full; }
+
+  /* Formulir */
+  .field-label { @apply mb-1.5 block text-base font-semibold text-pine; }
+  .field-input { @apply block min-h-12 w-full rounded-xl border-2 border-pine-border bg-white px-4 py-2.5 text-base text-pine placeholder:text-pine-soft; }
+  .field-input-error { @apply border-[3px] border-pine bg-sand/50; }
+  .field-help { @apply mt-1.5 text-sm text-pine-soft; }
+  .field-error { @apply mt-1.5 flex items-start gap-1.5 text-sm font-semibold text-pine; }
+
+  .card { @apply rounded-2xl border border-pine-border/30 bg-white shadow-sm; }
+  .badge { @apply inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-0.5 text-sm font-semibold text-pine; }
+  .tag { @apply inline-flex items-center gap-1 rounded-md border-2 px-2 py-0.5 text-sm font-medium text-pine; }
+
+  .alert { @apply flex items-start gap-3 rounded-xl border-2 px-4 py-3 text-base text-pine; }
+  .alert-success { @apply border-pine-border bg-white; }
+  .alert-info, .alert-warning { @apply border-lake-dark bg-white; }
+  .alert-error { @apply border-pine bg-sand; }
+
+  .nav-link { @apply inline-flex min-h-11 items-center rounded-lg px-3 text-base font-medium text-pine hover:bg-mist; }
+  .nav-link[aria-current="page"] { @apply bg-mist font-bold underline decoration-2 underline-offset-8; }
+  .tab { @apply flex min-h-16 flex-1 flex-col items-center justify-center gap-0.5 text-sm font-medium text-pine; }
+  .tab[aria-current="page"] { @apply bg-mist font-bold underline underline-offset-4; }
+  .pill { @apply inline-flex min-h-11 items-center rounded-full border-2 border-pine-border bg-white px-4 text-base font-medium text-pine hover:bg-mist; }
+  .pill[aria-current="true"] { @apply border-pine bg-sage font-bold; }
+
+  .photo-ph { @apply flex items-center justify-center bg-mist text-pine-soft; }
+  .table-base { @apply w-full text-left text-base; }
+  .table-base thead th { @apply border-b-2 border-pine-border px-4 py-3 text-sm font-bold uppercase tracking-wide text-pine-soft; }
+  .table-base tbody th { @apply border-b border-pine-border/30 px-4 py-3 align-middle text-base font-bold text-pine; }
+  .table-base td { @apply border-b border-pine-border/30 px-4 py-3 align-middle; }
+}
