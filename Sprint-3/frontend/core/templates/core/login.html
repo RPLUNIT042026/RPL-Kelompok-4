@@ -1,0 +1,24 @@
+{% extends "core/base.html" %}
+{% load ui %}
+{% block title %}Masuk{% endblock %}
+{% block topbar %}{% endblock %}
+{% block bottomnav %}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-md pt-4 md:pt-12">
+  <p class="mb-6 flex items-center justify-center gap-2 font-serif text-2xl font-bold">{% icon "box" "h-8 w-8" %}BorrowMate</p>
+  <div class="card space-y-5 p-6 sm:p-8">
+    <h1 class="page-title">Masuk</h1>
+    <p class="muted">Masuk untuk meminjam atau meminjamkan barang antar mahasiswa.</p>
+    {% if errors.form %}
+    <div class="alert alert-error" role="alert">{% icon "alert-triangle" "h-6 w-6" %}<p class="font-medium">{{ errors.form }}</p></div>
+    {% endif %}
+    <form method="post" novalidate class="space-y-5">
+      {% csrf_token %}
+      {% include "core/_field.html" with id="identifier" name="identifier" label="NIM atau email" type="text" value=form.identifier help="Gunakan akun yang terdaftar" error=errors.identifier autocomplete="username" required="1" %}
+      {% include "core/_field.html" with id="password" name="password" label="Kata sandi" type="password" help="Minimal 8 karakter" error=errors.password autocomplete="current-password" required="1" %}
+      <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+    </form>
+    <p class="text-center text-pine-soft">Belum punya akun? <a href="{% url 'register' %}" class="font-semibold text-lake-dark underline underline-offset-4">Daftar</a></p>
+  </div>
+</div>
+{% endblock %}

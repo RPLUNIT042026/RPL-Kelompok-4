@@ -1,0 +1,36 @@
+{% extends "core/base.html" %}
+{% load ui %}
+{% block title %}Notifikasi{% endblock %}
+{% block hero %}
+<section class="hero on-dark" aria-labelledby="judul-halaman">
+  <div class="hero-inner flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h1 id="judul-halaman" class="hero-title">Notifikasi</h1>
+      <p class="hero-sub">{% if unread_total %}{{ unread_total }} notifikasi belum dibaca.{% else %}Semua notifikasi sudah dibaca.{% endif %}</p>
+    </div>
+    {% if unread_total %}
+    <form method="post" action="{% url 'notification_read_all' %}">{% csrf_token %}
+      <button type="submit" class="btn btn-sand">{% icon "check-check" %}Tandai semua dibaca</button>
+    </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+{% block content %}
+<div class="stagger space-y-3">
+  {% for n in notifications %}
+  <article class="card lift relative flex items-start gap-4 p-4 sm:p-5">
+    <span class="mt-0.5 text-pine">{% icon "bell" "h-6 w-6" %}</span>
+    <div class="min-w-0 flex-1">
+      <p class="{% if not n.is_read %}font-bold{% endif %}">
+        <a href="{% url 'notification_open' n.id %}" class="rounded underline-offset-4 after:absolute after:inset-0 hover:underline">{{ n.message }}</a>
+      </p>
+      <p class="mt-1 text-sm text-pine-soft">{{ n.when }}</p>
+    </div>
+    {% if not n.is_read %}<span class="tag shrink-0 border-solid border-pine bg-sage font-bold">Baru</span>{% endif %}
+  </article>
+  {% empty %}
+    {% include "core/_empty.html" with icon_name="bell" title="Belum ada notifikasi" text="Pemberitahuan tentang pengajuan, persetujuan, dan pengembalian akan muncul di sini." link_name="catalog" link_label="Cari barang" %}
+  {% endfor %}
+</div>
+{% endblock %}

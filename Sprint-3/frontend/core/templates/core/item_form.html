@@ -1,0 +1,54 @@
+{% extends "core/base.html" %}
+{% load ui %}
+{% block title %}{% if is_edit %}Ubah barang{% else %}Tambah barang{% endif %}{% endblock %}
+{% block hero %}{% if is_edit %}{% include "core/_hero.html" with title="Ubah barang" subtitle=item.title back_name="my_items" back_label="Kembali ke barang saya" %}{% else %}{% include "core/_hero.html" with title="Tambah barang" subtitle="Isi data dan unggah foto agar mahasiswa lain bisa meminjam." back_name="my_items" back_label="Kembali ke barang saya" %}{% endif %}{% endblock %}
+{% block content %}
+{% if errors %}
+<div class="alert alert-error" role="alert">{% icon "alert-triangle" "h-6 w-6" %}<div><p class="font-bold">Barang belum bisa disimpan</p><p>Lengkapi isian yang ditandai dan periksa foto.</p></div></div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data" novalidate class="mt-2 grid gap-6 lg:grid-cols-3 lg:items-start">
+  {% csrf_token %}
+  <section class="card space-y-5 p-5 sm:p-7 lg:col-span-2" aria-labelledby="h-data">
+    <h2 id="h-data" class="section-title">Data barang</h2>
+    {% include "core/_field.html" with id="title" name="title" label="Nama barang" type="text" value=form.title placeholder="Contoh: Tripod kamera" help="Gunakan nama yang mudah dicari" error=errors.title required="1" %}
+    {% include "core/_field.html" with id="description" name="description" label="Deskripsi" type="textarea" rows="4" value=form.description placeholder="Jelaskan fungsi dan kelengkapan" error=errors.description required="1" %}
+    <div class="grid gap-5 sm:grid-cols-2">
+      {% include "core/_field.html" with id="category" name="category" label="Kategori" type="select" options=category_names value=form.category placeholder="Pilih kategori" error=errors.category required="1" %}
+      {% include "core/_field.html" with id="condition" name="condition" label="Kondisi" type="select" options=conditions value=form.condition placeholder="Pilih kondisi" error=errors.condition required="1" %}
+    </div>
+    {% include "core/_field.html" with id="pickup_location" name="pickup_location" label="Lokasi pengambilan" type="text" value=form.pickup_location placeholder="Contoh: Perpustakaan FT, lantai 1" help="Tempat serah-terima barang" error=errors.pickup_location required="1" %}
+    {% include "core/_field.html" with id="borrowing_rules" name="borrowing_rules" label="Aturan peminjaman" type="textarea" rows="3" value=form.borrowing_rules placeholder="Satu aturan per baris" help="Opsional. Contoh: Maksimal 7 hari." %}
+  </section>
+
+  <section class="card space-y-4 p-5 sm:p-7" aria-labelledby="h-foto">
+    <h2 id="h-foto" class="section-title">Foto barang</h2>
+    <p class="text-sm text-pine-soft">{% if is_edit %}Tambahkan foto baru bila perlu.{% else %}Wajib minimal 1 foto. Foto pertama menjadi foto utama.{% endif %}</p>
+    {% if errors.photos %}
+    <div class="alert alert-error" role="alert">{% icon "alert-triangle" "h-6 w-6" %}<p class="font-medium">{{ errors.photos }}</p></div>
+    {% endif %}
+    {% if photos %}
+    <ul class="grid grid-cols-2 gap-3" aria-label="Foto yang sudah ada">
+      {% for img in photos %}
+      <li class="space-y-1">
+        <img src="{{ img.image.url }}" alt="Foto {{ forloop.counter }}{% if img.is_primary %} (utama){% endif %}" class="aspect-square w-full rounded-xl border-2 object-cover {% if img.is_primary %}border-pine{% else %}border-pine-border/40{% endif %}">
+        <label class="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium"><input type="checkbox" name="delete_photo" value="{{ img.id }}" class="h-5 w-5 shrink-0 accent-pine">Hapus foto {{ forloop.counter }}</label>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <label for="photos" class="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-[3px] border-dashed border-pine-border bg-white px-4 py-6 text-center hover:bg-mist {% if errors.photos %}border-pine bg-sand/50{% endif %}">
+      {% icon "upload" "h-8 w-8" %}
+      <span class="font-semibold">Pilih foto dari perangkat</span>
+      <span class="text-sm text-pine-soft">JPG atau PNG, maksimal 2 MB per foto</span>
+      <input id="photos" name="photos" type="file" accept="image/jpeg,image/png" multiple class="sr-only" data-photo-input aria-describedby="photo-names">
+    </label>
+    <p id="photo-names" class="text-sm text-pine-soft" role="status" aria-live="polite" data-photo-names>Belum ada foto dipilih.</p>
+  </section>
+
+  <div class="flex flex-col gap-3 sm:flex-row lg:col-span-3">
+    <button type="submit" class="btn btn-primary">Simpan barang</button>
+    <a href="{% url 'my_items' %}" class="btn btn-secondary">Batal</a>
+  </div>
+</form>
+{% endblock %}

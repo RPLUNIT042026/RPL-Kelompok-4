@@ -1,0 +1,51 @@
+{% extends "core/base.html" %}
+{% load ui %}
+{% block title %}Barang saya{% endblock %}
+{% block hero %}
+<section class="hero on-dark" aria-labelledby="judul-halaman">
+  <div class="hero-inner flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h1 id="judul-halaman" class="hero-title">Barang saya</h1>
+      <p class="hero-sub">Kelola barang yang Anda tawarkan untuk dipinjam.</p>
+    </div>
+    <a href="{% url 'item_create' %}" class="btn btn-sand">{% icon "plus" %}Tambah barang</a>
+  </div>
+</section>
+{% endblock %}
+{% block content %}
+<div class="stagger space-y-4">
+  {% for item in items %}
+  <article class="card lift p-4 sm:p-5">
+    <div class="flex flex-col gap-4 md:flex-row md:items-center">
+      <div class="flex min-w-0 flex-1 items-center gap-4">
+        {% if item.cover %}<img src="{{ item.cover.image.url }}" alt="" class="h-16 w-16 shrink-0 rounded-xl object-cover" loading="lazy">{% else %}<div class="photo-ph h-16 w-16 shrink-0 rounded-xl" aria-hidden="true">{% icon "image" "h-6 w-6" %}</div>{% endif %}
+        <div class="min-w-0">
+          <h2 class="text-lg font-bold leading-snug">{{ item.title }}</h2>
+          <p class="text-sm text-pine-soft">{{ item.category.name }} · {{ item.photo_count }} foto</p>
+          <p class="mt-1">
+            {% if item.is_available %}<span class="tag border-solid border-pine bg-white">{% icon "eye" "h-4 w-4" %}Tampil di katalog</span>
+            {% else %}<span class="tag border-dashed border-pine-border bg-mist">{% icon "eye-off" "h-4 w-4" %}Tidak tersedia</span>{% endif %}
+            {% if item.on_loan %}<span class="tag border-dotted border-pine bg-status-menunggu">{% icon "package" "h-4 w-4" %}Sedang dipinjam</span>{% endif %}
+          </p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="{% url 'item_edit' item.id %}" class="btn btn-secondary">{% icon "pencil" %}Ubah<span class="sr-only"> {{ item.title }}</span></a>
+        <form method="post" action="{% url 'item_toggle' item.id %}">{% csrf_token %}
+          <button type="submit" class="btn btn-secondary">{% if item.is_available %}Sembunyikan{% else %}Tampilkan{% endif %}<span class="sr-only"> {{ item.title }}</span></button>
+        </form>
+        {% if not item.can_delete %}
+        <span class="btn btn-disabled" aria-disabled="true" title="{{ item.delete_reason }}">{% icon "trash" %}Hapus<span class="sr-only"> {{ item.title }} (tidak bisa, punya transaksi)</span></span>
+        {% else %}
+        <form method="post" action="{% url 'item_delete' item.id %}" data-confirm="Hapus barang ini beserta fotonya?">{% csrf_token %}
+          <button type="submit" class="btn btn-warn">{% icon "trash" %}Hapus<span class="sr-only"> {{ item.title }}</span></button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+  </article>
+  {% empty %}
+    {% include "core/_empty.html" with icon_name="box" title="Anda belum menawarkan barang" text="Tambahkan barang pertama Anda agar bisa dipinjam mahasiswa lain." link_name="item_create" link_label="Tambah barang" %}
+  {% endfor %}
+</div>
+{% endblock %}

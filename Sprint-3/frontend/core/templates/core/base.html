@@ -1,0 +1,78 @@
+{% load static ui %}<!DOCTYPE html>
+<html lang="id" class="bg-mist">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1F3A32">
+  <title>{% block title %}Beranda{% endblock %} · BorrowMate</title>
+  <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+  <script src="{% static 'js/app.js' %}" defer></script>
+</head>
+<body class="min-h-screen font-sans text-base text-pine antialiased">
+  <a href="#main" class="skip-link">Lewati ke konten utama</a>
+  <div class="bg-decor" aria-hidden="true"><i class="blob blob-1"></i><i class="blob blob-2"></i><i class="blob blob-3"></i></div>
+
+  {% block topbar %}
+  <header class="on-dark sticky top-0 z-40 bg-pine-deep text-white shadow-md">
+    <div class="container-page flex min-h-16 items-center gap-4 lg:gap-6">
+      <a href="{% url 'catalog' %}" class="flex min-h-11 items-center gap-2 rounded-lg font-serif text-xl font-bold text-white">
+        <span class="float-soft text-sage">{% icon "box" "h-7 w-7" %}</span><span>BorrowMate</span>
+      </a>
+      <nav aria-label="Navigasi utama" class="hidden flex-1 items-center gap-1 lg:flex">
+        <a class="nav-link" href="{% url 'catalog' %}"{% if active == "katalog" %} aria-current="page"{% endif %}>Katalog</a>
+        <a class="nav-link" href="{% url 'my_items' %}"{% if active == "barang" %} aria-current="page"{% endif %}>Barang saya</a>
+        <a class="nav-link" href="{% url 'incoming_requests' %}"{% if active == "permintaan" %} aria-current="page"{% endif %}>Permintaan masuk</a>
+        <a class="nav-link" href="{% url 'my_requests' %}"{% if active == "peminjaman" %} aria-current="page"{% endif %}>Peminjaman saya</a>
+        <a class="nav-link" href="{% url 'history' %}"{% if active == "riwayat" %} aria-current="page"{% endif %}>Riwayat</a>
+        {% if current_user.is_admin %}<a class="nav-link" href="{% url 'admin_dashboard' %}"{% if active == "admin" %} aria-current="page"{% endif %}>Admin</a>{% endif %}
+      </nav>
+      <div class="ml-auto flex shrink-0 items-center gap-2 lg:ml-0">
+        <a href="{% url 'notifications' %}" class="btn btn-sand relative w-11 px-0" aria-label="Notifikasi{% if unread_count %}, {{ unread_count }} belum dibaca{% endif %}"{% if active == "notifikasi" %} aria-current="page"{% endif %}>
+          {% icon "bell" %}{% if unread_count %}<span class="absolute -right-1.5 -top-1.5 flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-pine bg-white px-1 text-xs font-bold text-pine" aria-hidden="true">{% if unread_count > 9 %}9+{% else %}{{ unread_count }}{% endif %}</span>{% endif %}
+        </a>
+        <a href="{% url 'profile' %}" class="btn btn-sand w-11 shrink-0 whitespace-nowrap px-0 xl:w-auto xl:px-5" aria-label="Profil saya: {{ current_user.display_name }}"{% if active == "profil" %} aria-current="page"{% endif %}>
+          {% icon "user" %}<span class="hidden xl:inline">{{ current_user.display_name }}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  {% endblock %}
+
+  {% block hero %}{% endblock %}
+
+  {% if messages %}
+  <div class="container-page space-y-2 pt-4">
+    {% for m in messages %}
+    <div class="alert alert-{{ m.tags }}" role="{% if m.tags == 'error' %}alert{% else %}status{% endif %}">
+      {% if m.tags == "success" %}{% icon "check-circle" "h-6 w-6" %}{% elif m.tags == "error" %}{% icon "alert-triangle" "h-6 w-6" %}{% else %}{% icon "info" "h-6 w-6" %}{% endif %}
+      <p class="font-medium">{{ m }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <main id="main" tabindex="-1" class="container-page py-6 md:py-10">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}
+  <footer class="on-dark mt-6 bg-pine-deep pb-24 pt-8 text-mist lg:pb-8">
+    <div class="container-page flex flex-col items-start justify-between gap-2 text-sm sm:flex-row sm:items-center">
+      <p class="flex items-center gap-2 font-serif text-base font-bold text-white">{% icon "box" "h-5 w-5" %}BorrowMate</p>
+      <p>Pinjam dan pinjamkan barang antar mahasiswa. Proyek kuliah Sprint 3.</p>
+    </div>
+  </footer>
+  {% endblock %}
+
+  {% block bottomnav %}
+  <nav aria-label="Navigasi utama (layar kecil)" class="on-dark fixed inset-x-0 bottom-0 z-40 border-t-2 border-sage bg-pine-deep lg:hidden">
+    <div class="flex">
+      <a class="tab" href="{% url 'catalog' %}"{% if active == "katalog" %} aria-current="page"{% endif %}>{% icon "home" "h-6 w-6" %}Katalog</a>
+      <a class="tab" href="{% url 'my_items' %}"{% if active == "barang" %} aria-current="page"{% endif %}>{% icon "box" "h-6 w-6" %}Barang saya</a>
+      <a class="tab" href="{% url 'incoming_requests' %}"{% if active == "permintaan" %} aria-current="page"{% endif %}>{% icon "inbox" "h-6 w-6" %}Permintaan</a>
+      <a class="tab" href="{% url 'my_requests' %}"{% if active == "peminjaman" %} aria-current="page"{% endif %}>{% icon "list" "h-6 w-6" %}Pinjaman</a>
+    </div>
+  </nav>
+  {% endblock %}
+</body>
+</html>

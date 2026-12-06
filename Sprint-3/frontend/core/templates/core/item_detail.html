@@ -1,0 +1,51 @@
+{% extends "core/base.html" %}
+{% load ui %}
+{% block title %}{{ item.title }}{% endblock %}
+{% block hero %}{% include "core/_hero.html" with title=item.title subtitle=item.category.name back_name="catalog" back_label="Kembali ke katalog" %}{% endblock %}
+{% block content %}
+<div class="grid gap-6 lg:grid-cols-5 lg:gap-10">
+  <section class="lg:col-span-3" aria-label="Foto barang">
+    {% if item.cover %}
+    <img src="{{ item.cover.image.url }}" alt="Foto utama {{ item.title }}" class="aspect-[4/3] w-full rounded-2xl border-2 border-pine-border/40 bg-white object-cover">
+    {% else %}
+    <div class="photo-ph aspect-[4/3] rounded-2xl border-2 border-dashed border-pine-border bg-white" role="img" aria-label="Foto utama {{ item.title }} (belum ada gambar)">{% icon "image" "h-16 w-16" %}</div>
+    {% endif %}
+    {% if photos %}
+    <ul class="mt-3 grid grid-cols-4 gap-3">
+      {% for img in photos %}
+      <li><img src="{{ img.image.url }}" alt="Foto {{ forloop.counter }} {{ item.title }}" class="aspect-[4/3] w-full rounded-xl border-2 bg-white object-cover {% if forloop.first %}border-pine{% else %}border-pine-border/40{% endif %}" loading="lazy"></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+
+  <section class="card space-y-5 p-5 sm:p-7 lg:col-span-2" aria-labelledby="judul-barang">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="tag border-solid border-pine-border bg-mist">{{ item.category.name }}</span>
+      {% if not item.on_loan %}<span class="tag border-solid border-pine bg-white">{% icon "check-circle" "h-4 w-4" %}Tersedia</span>
+      {% else %}<span class="tag border-dashed border-pine-border bg-mist">{% icon "clock" "h-4 w-4" %}Sedang dipinjam</span>{% endif %}
+    </div>
+    <h2 id="judul-barang" class="section-title">Tentang barang</h2>
+    <p>{{ item.description }}</p>
+    <dl class="space-y-3">
+      <div><dt class="text-sm text-pine-soft">Kondisi</dt><dd class="font-medium">{{ item.condition }}</dd></div>
+      <div><dt class="text-sm text-pine-soft">Lokasi pengambilan</dt><dd class="flex items-center gap-1.5 font-medium">{% icon "map-pin" "h-4 w-4" %}{{ item.pickup_location }}</dd></div>
+      <div><dt class="text-sm text-pine-soft">Pemilik</dt><dd class="font-medium">{{ item.owner.display_name }}</dd></div>
+    </dl>
+    <div class="rounded-xl bg-mist p-4">
+      <h2 class="font-bold">Aturan peminjaman</h2>
+      <ul class="mt-2 list-disc space-y-1 pl-5 text-pine-soft">
+        {% for r in item.rules_list %}<li>{{ r }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% if item.is_owner %}
+    <p class="alert alert-info">{% icon "info" "h-6 w-6" %}<span>Ini barang Anda, sehingga tombol pinjam tidak ditampilkan.</span></p>
+    <a href="{% url 'item_edit' item.id %}" class="btn btn-secondary btn-block">{% icon "pencil" %}Ubah barang</a>
+    {% elif item.is_available %}
+    <a href="{% url 'request_create' item.id %}" class="btn btn-primary btn-block">Ajukan pinjam</a>
+    {% else %}
+    <span class="btn btn-disabled btn-block" aria-disabled="true">Tidak tersedia</span>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

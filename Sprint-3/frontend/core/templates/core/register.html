@@ -1,0 +1,26 @@
+{% extends "core/base.html" %}
+{% load ui %}
+{% block title %}Daftar akun{% endblock %}
+{% block topbar %}{% endblock %}
+{% block bottomnav %}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-lg pt-4 md:pt-8">
+  <p class="mb-6 flex items-center justify-center gap-2 font-serif text-2xl font-bold">{% icon "box" "h-8 w-8" %}BorrowMate</p>
+  <div class="card space-y-5 p-6 sm:p-8">
+    <h1 class="page-title">Daftar akun</h1>
+    <p class="muted">Gunakan NIM aktif agar dapat meminjam dan meminjamkan barang.</p>
+    {% if errors %}
+    <div class="alert alert-error" role="alert">{% icon "alert-triangle" "h-6 w-6" %}<p class="font-medium">Periksa kembali isian yang ditandai di bawah.</p></div>
+    {% endif %}
+    <form method="post" novalidate class="space-y-5">
+      {% csrf_token %}
+      {% include "core/_field.html" with id="full_name" name="full_name" label="Nama lengkap" type="text" value=form.full_name help="Tuliskan nama sesuai kartu mahasiswa" error=errors.full_name autocomplete="name" required="1" %}
+      {% include "core/_field.html" with id="nim" name="nim" label="NIM" type="text" value=form.nim help="NIM dipakai untuk verifikasi mahasiswa" error=errors.nim required="1" %}
+      {% include "core/_field.html" with id="email" name="email" label="Email kampus" type="email" value=form.email help="Gunakan email yang aktif" error=errors.email autocomplete="email" required="1" %}
+      {% include "core/_field.html" with id="password" name="password" label="Kata sandi" type="password" help="Minimal 8 karakter" error=errors.password autocomplete="new-password" required="1" %}
+      <button type="submit" class="btn btn-primary btn-block">Daftar</button>
+    </form>
+    <p class="text-center text-pine-soft">Sudah punya akun? <a href="{% url 'login' %}" class="font-semibold text-lake-dark underline underline-offset-4">Masuk</a></p>
+  </div>
+</div>
+{% endblock %}

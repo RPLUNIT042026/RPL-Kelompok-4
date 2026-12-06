@@ -1,0 +1,48 @@
+{% extends "core/base.html" %}
+{% load ui %}
+{% block title %}Katalog barang{% endblock %}
+{% block hero %}{% include "core/_hero.html" with title="Katalog barang" subtitle="Cari barang yang bisa dipinjam dari sesama mahasiswa." %}{% endblock %}
+{% block content %}
+<form method="get" action="{% url 'catalog' %}" role="search" class="card grid gap-4 p-4 sm:p-5 md:grid-cols-12 md:items-start">
+  <div class="md:col-span-5">
+    <label for="q" class="field-label">Cari barang</label>
+    <input id="q" name="q" type="search" value="{{ q }}" placeholder="Contoh: tripod, kalkulator" class="field-input" aria-describedby="q-help">
+    <p id="q-help" class="field-help">Cari berdasarkan nama atau deskripsi.</p>
+  </div>
+  <div class="md:col-span-3">
+    <label for="kategori" class="field-label">Kategori</label>
+    <select id="kategori" name="kategori" class="field-input">
+      <option value="">Semua kategori</option>
+      {% for c in categories %}<option value="{{ c.id }}"{% if c.id == category %} selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="md:col-span-2 md:pt-9">
+    <label class="flex min-h-11 cursor-pointer items-center gap-3 text-base font-medium">
+      <input type="checkbox" name="tersedia" value="1" class="h-6 w-6 shrink-0 accent-pine"{% if only_available %} checked{% endif %}>
+      Hanya yang tersedia
+    </label>
+  </div>
+  <div class="md:col-span-2 md:pt-8">
+    <button type="submit" class="btn btn-primary btn-block">{% icon "search" %}Cari</button>
+  </div>
+</form>
+
+<div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+  <p class="text-sm text-pine-soft" role="status">Menampilkan {{ items|length }} barang</p>
+  {% if has_filter %}<a href="{% url 'catalog' %}" class="btn btn-link">Hapus filter</a>{% endif %}
+</div>
+
+{% if items %}
+<ul class="stagger mt-4 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+  {% for item in items %}<li>{% include "core/_item_card.html" with item=item %}</li>{% endfor %}
+</ul>
+{% else %}
+<div class="mt-4">
+  {% if has_filter %}
+  {% include "core/_empty.html" with icon_name="search" title="Barang tidak ditemukan" text="Tidak ada barang yang cocok dengan pencarian atau filter ini. Coba kata kunci lain atau hapus filter." link_name="catalog" link_label="Hapus filter" %}
+  {% else %}
+  {% include "core/_empty.html" with icon_name="box" title="Belum ada barang di katalog" text="Belum ada yang menawarkan barang. Jadilah yang pertama menambahkan barang untuk dipinjam." link_name="item_create" link_label="Tambah barang" %}
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

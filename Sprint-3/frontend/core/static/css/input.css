@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+/* Sumber class: template, JS, dan data tampilan Python */
+@source "../../templates";
+@source "../js";
+@source "../../ui_data.py";
+
+/* ===== Palet BorrowMate (cozy minimalis, versi lebih tegas) =====
+   Kontras dihitung terhadap WCAG 2.2 AA (teks 4,5:1; komponen non-teks 3:1).
+   - Pine-deep dan Pine: header, hero, tombol utama (putih di atasnya 9,7 sampai 12,3:1).
+   - Sage, Lake: aksen dan latar dekoratif saja, tidak dipakai untuk teks kecil.
+   - Pine-soft: teks sekunder, dicek juga di atas blob latar (min. 4,89:1).
+   - Lake-dark: tautan. Pine-border: garis tepi komponen (min. 3:1). */
+@theme {
+  --color-pine-deep: #1F3A32;
+  --color-pine: #2E4A42;
+  --color-pine-mid: #2F5144;
+  --color-pine-soft: #44594F;
+  --color-pine-border: #6E8F80;
+  --color-sage: #9DB8AA;
+  --color-lake: #8FB0C2;
+  --color-lake-dark: #3B6379;
+  --color-mist: #E6EEEA;
+  --color-sand: #F8E4D9;
+
+  /* Lencana status transaksi */
+  --color-status-diajukan: #F9F1D2;
+  --color-status-disetujui: #DCE7EE;
+  --color-status-dipinjam: #9DB8AA;
+  --color-status-menunggu: #F3F0FA;
+  --color-status-selesai: #B7D0C2;
+  --color-status-tutup: #F8E4D9;
+
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --ease-soft: cubic-bezier(.22, .8, .24, 1);
+  --shadow-card: 0 1px 2px rgba(31, 58, 50, .08), 0 10px 28px -14px rgba(31, 58, 50, .38);
+  --shadow-lift: 0 2px 4px rgba(31, 58, 50, .10), 0 18px 36px -14px rgba(31, 58, 50, .45);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  /* Tekstur titik halus di atas latar. Teks tetap dicek kontrasnya (lihat catatan palet). */
+  body {
+    background-image: radial-gradient(rgba(46, 74, 66, .07) 1px, transparent 1.3px);
+    background-size: 26px 26px;
+  }
+  /* Indikator fokus jelas (WCAG 2.4.7); putih di atas permukaan gelap */
+  :focus-visible { outline: 3px solid var(--color-pine); outline-offset: 2px; }
+  .on-dark :focus-visible { outline-color: #fff; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8; }
+  .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-pine; }
+
+  .page-title { @apply font-serif text-3xl font-bold leading-tight text-pine md:text-4xl; }
+  .section-title { @apply font-serif text-xl font-bold leading-snug text-pine; }
+  .muted { @apply text-pine-soft; }
+
+  /* ---------- Latar dekoratif (blob lembut yang bergerak pelan) ---------- */
+  .bg-decor { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .blob { position: absolute; display: block; border-radius: 9999px; }
+  .blob-1 { top: -12%; left: -8%; width: 34rem; height: 34rem; background: radial-gradient(closest-side, rgba(157, 184, 170, .26), transparent); }
+  .blob-2 { top: 18%; right: -10%; width: 38rem; height: 38rem; background: radial-gradient(closest-side, rgba(143, 176, 194, .26), transparent); }
+  .blob-3 { bottom: -18%; left: 22%; width: 36rem; height: 36rem; background: radial-gradient(closest-side, rgba(248, 228, 217, .9), transparent); }
+
+  /* ---------- Hero (kepala halaman yang gelap dan kontras) ---------- */
+  .hero { @apply relative overflow-hidden border-b-4 border-sage text-white; background-image: linear-gradient(120deg, var(--color-pine-deep) 0%, var(--color-pine) 55%, var(--color-pine-mid) 100%); }
+  .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(circle at 88% 18%, rgba(157, 184, 170, .20) 0 70px, transparent 71px),
+      radial-gradient(circle at 97% 95%, rgba(143, 176, 194, .18) 0 120px, transparent 121px),
+      radial-gradient(circle at 70% 120%, rgba(248, 228, 217, .10) 0 90px, transparent 91px),
+      radial-gradient(rgba(255, 255, 255, .07) 1.2px, transparent 1.5px);
+    background-size: auto, auto, auto, 22px 22px; }
+  @media (max-width: 767px) {
+    .hero::before { background-image: radial-gradient(circle at 94% 12%, rgba(157, 184, 170, .20) 0 44px, transparent 45px), radial-gradient(rgba(255, 255, 255, .07) 1.2px, transparent 1.5px); background-size: auto, 22px 22px; }
+  }
+  .hero-inner { @apply relative mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 md:py-12 lg:px-8; }
+  .hero-title { @apply font-serif text-3xl font-bold leading-tight text-white md:text-4xl; }
+  .hero-sub { @apply mt-2 max-w-2xl text-base text-white; }
+  .back-link { @apply -ml-2 mb-2 inline-flex min-h-11 items-center gap-2 rounded-lg px-2 font-medium text-white underline-offset-4 hover:bg-white/10 hover:underline; }
+
+  /* ---------- Tombol: tinggi minimal 44 px (WCAG 2.5.8) ---------- */
+  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 px-5 py-2 text-base font-semibold leading-6 no-underline; transition: background-color .2s var(--ease-soft), color .2s, border-color .2s, box-shadow .25s var(--ease-soft), transform .2s var(--ease-soft); }
+  .btn-primary { @apply border-pine bg-pine text-white shadow-md hover:bg-pine-deep; }
+  .btn-secondary { @apply border-pine bg-white text-pine hover:bg-mist; }
+  .btn-warn { @apply border-pine bg-sand text-pine hover:bg-[#FBEDE4]; }
+  .btn-sand { @apply border-sand bg-sand text-pine hover:bg-white; }
+  .btn-link { @apply border-transparent bg-transparent px-2 text-lake-dark underline underline-offset-4 hover:bg-white/70; }
+  .btn-disabled { @apply cursor-not-allowed border-pine-border/50 bg-mist text-pine-soft; }
+  .btn-block { @apply w-full; }
+
+  /* ---------- Formulir ---------- */
+  .field-label { @apply mb-1.5 block text-base font-semibold text-pine; }
+  .field-input { @apply block min-h-12 w-full rounded-xl border-2 border-pine-border bg-white px-4 py-2.5 text-base text-pine placeholder:text-pine-soft; transition: border-color .2s, box-shadow .2s; }
+  .field-input:focus { border-color: var(--color-pine); box-shadow: 0 0 0 4px rgba(157, 184, 170, .55); }
+  .field-input-error { @apply border-[3px] border-pine bg-sand/50; }
+  .field-help { @apply mt-1.5 text-sm text-pine-soft; }
+  .field-error { @apply mt-1.5 flex items-start gap-1.5 text-sm font-semibold text-pine; }
+
+  .card { @apply rounded-2xl border border-pine/20 bg-white; box-shadow: var(--shadow-card); }
+  .badge { @apply inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-0.5 text-sm font-semibold text-pine; }
+  .tag { @apply inline-flex items-center gap-1 rounded-md border-2 px-2 py-0.5 text-sm font-medium text-pine; }
+
+  .alert { @apply flex items-start gap-3 rounded-xl border-2 px-4 py-3 text-base text-pine; box-shadow: var(--shadow-card); }
+  .alert-success { @apply border-pine-border bg-white; }
+  .alert-info, .alert-warning { @apply border-lake-dark bg-white; }
+  .alert-error { @apply border-pine bg-sand; }
+
+  /* ---------- Navigasi (di atas permukaan gelap) ---------- */
+  .nav-link { @apply inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-2 text-base font-medium text-white hover:bg-white/10 xl:px-3; transition: background-color .2s; }
+  .nav-link[aria-current="page"] { @apply bg-white/15 font-bold underline decoration-sage decoration-2 underline-offset-8; }
+  .tab { @apply flex min-h-16 flex-1 flex-col items-center justify-center gap-0.5 text-sm font-medium text-white; transition: background-color .2s; }
+  .tab[aria-current="page"] { @apply bg-white/15 font-bold underline decoration-sage decoration-2 underline-offset-4; }
+  .pill { @apply inline-flex min-h-11 items-center rounded-full border-2 border-pine-border bg-white px-4 text-base font-medium text-pine hover:bg-mist; transition: background-color .2s, transform .2s var(--ease-soft); }
+  .pill[aria-current="true"] { @apply border-pine bg-sage font-bold; }
+
+  .photo-ph { @apply flex items-center justify-center bg-mist text-pine-soft; }
+  .table-base { @apply w-full text-left text-base; }
+  .table-base thead th { @apply border-b-2 border-pine-border px-4 py-3 text-sm font-bold uppercase tracking-wide text-pine-soft; }
+  .table-base tbody th { @apply border-b border-pine-border/30 px-4 py-3 align-middle text-base font-bold text-pine; }
+  .table-base td { @apply border-b border-pine-border/30 px-4 py-3 align-middle; }
+}
+
+/* ===================== Animasi (hanya bila pengguna tidak membatasi gerak) ===================== */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pop { 0% { transform: scale(.88); } 55% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  @keyframes drift-a { 0% { transform: translate3d(0, 0, 0) scale(1); } 100% { transform: translate3d(48px, 36px, 0) scale(1.1); } }
+  @keyframes drift-b { 0% { transform: translate3d(0, 0, 0) scale(1.05); } 100% { transform: translate3d(-56px, 30px, 0) scale(.94); } }
+  @keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  .blob-1 { animation: drift-a 24s ease-in-out infinite alternate; }
+  .blob-2 { animation: drift-b 28s ease-in-out infinite alternate; }
+  .blob-3 { animation: drift-a 32s ease-in-out infinite alternate-reverse; }
+
+  /* Masuk halaman: hero dulu, lalu isi, bertahap */
+  .hero-inner > * { animation: rise .7s var(--ease-soft) both; }
+  .hero-inner > *:nth-child(2) { animation-delay: .08s; }
+  .hero-inner > *:nth-child(3) { animation-delay: .16s; }
+  .hero-inner > *:nth-child(4) { animation-delay: .24s; }
+  main > * { animation: rise .6s var(--ease-soft) both; }
+  main > *:nth-child(1) { animation-delay: .06s; }
+  main > *:nth-child(2) { animation-delay: .12s; }
+  main > *:nth-child(3) { animation-delay: .18s; }
+  main > *:nth-child(4) { animation-delay: .24s; }
+  main > *:nth-child(n+5) { animation-delay: .3s; }
+
+  /* Daftar: item muncul satu per satu */
+  .stagger > * { animation: rise .55s var(--ease-soft) both; }
+  .stagger > *:nth-child(1) { animation-delay: .10s; }
+  .stagger > *:nth-child(2) { animation-delay: .16s; }
+  .stagger > *:nth-child(3) { animation-delay: .22s; }
+  .stagger > *:nth-child(4) { animation-delay: .28s; }
+  .stagger > *:nth-child(5) { animation-delay: .34s; }
+  .stagger > *:nth-child(6) { animation-delay: .40s; }
+  .stagger > *:nth-child(7) { animation-delay: .46s; }
+  .stagger > *:nth-child(8) { animation-delay: .52s; }
+  .stagger > *:nth-child(n+9) { animation-delay: .58s; }
+
+  .alert { animation: rise .45s var(--ease-soft) both; }
+
+  /* Interaksi: kartu terangkat, tombol menekan, bintang melompat */
+  .lift { transition: transform .3s var(--ease-soft), box-shadow .3s var(--ease-soft); }
+  .lift:hover, .lift:focus-within { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary:hover { box-shadow: 0 10px 22px -10px rgba(31, 58, 50, .7); }
+  .btn:active { transform: translateY(1px) scale(.985); }
+  .btn-disabled, .btn-disabled:hover, .btn-disabled:active { transform: none; box-shadow: none; }
+  .pill:hover { transform: translateY(-1px); }
+  .peer:checked + label svg { animation: pop .35s var(--ease-soft); }
+  .float-soft { animation: float-y 5s ease-in-out infinite; }
+
+  /* Pindah halaman: memudar halus (peningkatan progresif; diabaikan peramban yang belum mendukung) */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: fade-in .18s ease reverse both; }
+  ::view-transition-new(root) { animation: fade-in .3s ease both; }
+}

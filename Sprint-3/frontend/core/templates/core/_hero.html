@@ -1,0 +1,10 @@
+{% load ui %}{# Parameter: title, subtitle, back_name, back_label, back_arg #}
+<section class="hero on-dark" aria-labelledby="judul-halaman">
+  <div class="hero-inner">
+    {% if back_name %}
+    <a href="{% if back_arg %}{% url back_name back_arg %}{% else %}{% url back_name %}{% endif %}" class="back-link">{% icon "arrow-left" %}{{ back_label }}</a>
+    {% endif %}
+    <h1 id="judul-halaman" class="hero-title">{{ title }}</h1>
+    {% if subtitle %}<p class="hero-sub">{{ subtitle }}</p>{% endif %}
+  </div>
+</section>
