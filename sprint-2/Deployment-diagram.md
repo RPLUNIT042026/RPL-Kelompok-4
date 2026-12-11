@@ -23,26 +23,26 @@ Deployment diagram menunjukkan bagaimana BorrowMate dipasang pada perangkat kera
 
 | Node | Jenis | Isi | Fungsi |
 |---|---|---|---|
-| Komputer Developer | device | Python, Django, Git, VS Code | Tempat anggota tim menulis dan menguji kode |
+| Komputer Developer | device | Node.js, Next.js, Git, VS Code | Tempat anggota tim menulis dan menguji kode |
 | GitHub Repository | cloud | Repository `RPL-Kelompok-4` | Menyimpan kode dan dokumen, serta menjadi sumber deploy |
 | Perangkat Pengguna | device | Peramban web (Chrome, Edge, Firefox) | Mengakses antarmuka BorrowMate |
-| Server Aplikasi | server | Python + Django, Gunicorn / Nginx | Menjalankan logika bisnis dan menyajikan halaman |
-| Server Basis Data | server | MySQL atau PostgreSQL | Menyimpan data pengguna, barang, dan peminjaman |
+| Server Aplikasi | cloud | Next.js 15 (App Router) di Vercel | Menjalankan API Route Handlers dan menyajikan halaman SSR/Client |
+| Layanan Basis Data & Auth | cloud | Supabase (PostgreSQL, Auth, Storage) | Menyimpan data pengguna, barang, transaksi, autentikasi, dan foto barang |
 
 ## 🔌 Jalur Komunikasi
 
 | Dari | Ke | Protokol | Keterangan |
 |---|---|---|---|
 | Komputer Developer | GitHub | Git (HTTPS) | `git push` dan pull request |
-| GitHub | Server Aplikasi | Git | `git pull` untuk memperbarui aplikasi |
+| GitHub | Server Aplikasi (Vercel) | Git Webhook | Deploy otomatis setiap `git push` |
 | Perangkat Pengguna | Server Aplikasi | HTTP / HTTPS | Permintaan halaman dan pengiriman formulir |
-| Server Aplikasi | Server Basis Data | SQL melalui ORM Django | Membaca dan menulis data |
+| Server Aplikasi | Supabase | HTTPS (Supabase JS/SSR SDK & RPC PostgreSQL) | Membaca/menulis data, autentikasi, dan unggah foto ke Storage |
 
 ## 📝 Catatan
 
 > [!NOTE]
-> Teknologi pada diagram mengikuti rencana proyek: Python dengan Django. Pilihan DBMS (MySQL atau PostgreSQL) dan penyedia hosting belum ditetapkan, jadi sesuaikan setelah kelompok memutuskan. Pada tahap awal, server aplikasi dan basis data boleh berjalan pada satu mesin yang sama.
+> Teknologi telah disesuaikan dengan implementasi Sprint 3: **Next.js 15 (Vercel)** untuk frontend & backend API, serta **Supabase (PostgreSQL, Auth, Storage)** untuk basis data dan penyimpanan foto.
 
-- Pada lingkungan pengembangan, aplikasi dijalankan lokal dengan server bawaan Django dan basis data lokal.
-- Berkas statis dan foto barang disimpan di server aplikasi. Bila perlu, dapat dipindah ke layanan penyimpanan terpisah.
+- Pada lingkungan pengembangan, aplikasi dijalankan lokal dengan `npm run dev` (`http://localhost:3000`) yang terhubung ke proyek Supabase.
+- Foto barang disimpan terpisah di **Supabase Storage** (*bucket* `item-images`).
 - Pengguna hanya berkomunikasi dengan server aplikasi. Basis data tidak dapat diakses langsung dari perangkat pengguna.
