@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="86" viewBox="0 0 1000 86">
+  <defs><linearGradient id="line" x1="0" x2="1"><stop stop-color="#9dbdaf"/><stop offset=".52" stop-color="#aebbd1"/><stop offset="1" stop-color="#d9b9c8"/></linearGradient></defs>
+  <path d="M8 43 H300 M700 43 H992" stroke="url(#line)" stroke-width="2" opacity=".9"/>
+  <text x="500" y="53" text-anchor="middle" font-family="Georgia,serif" font-size="35" font-weight="bold" fill="#35564d">Dokumen Sprint 4</text>
+</svg>

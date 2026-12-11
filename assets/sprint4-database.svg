@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="190" viewBox="0 0 420 190">
+  <rect x="2" y="2" width="416" height="186" rx="25" fill="#e8e2f1" stroke="#b9abd0" stroke-width="2"/>
+  <path d="M27 2 H393 Q418 2 418 27 V38 H2 V27 Q2 2 27 2Z" fill="#b9abd0" opacity=".9"/>
+  <circle cx="42" cy="73" r="23" fill="#ffffff" stroke="#b9abd0" stroke-width="1.5"/>
+  <path d="M34 64 h16 M34 73 h16 M34 82 h12" stroke="#b9abd0" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="78" y="68" font-family="Georgia,serif" font-size="25" font-weight="bold" fill="#55486e">Database</text>
+  <text x="78" y="94" font-family="Arial,sans-serif" font-size="15" fill="#53615d">Struktur dan keamanan</text>
+  <path d="M28 116 H392" stroke="#b9abd0" stroke-width="1.2" opacity=".65"/>
+  <text x="28" y="143" font-family="Arial,sans-serif" font-size="15" fill="#55486e">PostgreSQL · RLS · Functions</text>
+  <text x="28" y="169" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#55486e">BUKA DOKUMEN  →</text>
+  <text x="389" y="169" text-anchor="end" font-family="Georgia,serif" font-size="13" font-style="italic" fill="#55486e" opacity=".65">SPRINT 03</text>
+</svg>
