@@ -87,9 +87,9 @@ Rancangan awal ini dapat disempurnakan saat Sprint Planning.
 
 | Lapisan | Pilihan |
 |---|---|
-| Bahasa dan framework | Python, Django (template HTML) |
-| Antarmuka | HTML, CSS, JavaScript |
-| Basis data | SQLite saat pengembangan; MySQL bila diwajibkan |
+| Bahasa dan framework | TypeScript, Next.js 15 (App Router) |
+| Antarmuka | React 19, Tailwind CSS v4 |
+| Basis data & Storage | Supabase (PostgreSQL, Auth, Storage) |
 | Kolaborasi | Git, GitHub (Issues, Projects, Pull Request) |
 
 ## Contoh Alur Penggunaan

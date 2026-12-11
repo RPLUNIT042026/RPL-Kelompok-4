@@ -83,7 +83,7 @@ Rincian setiap sprint ditetapkan pada Sprint Planning dan menyesuaikan arahan do
 
 | No | Risiko | Dampak | Mitigasi |
 |---|---|---|---|
-| 1 | Anggota pemula belum menguasai Git/Django | Pekerjaan lambat, banyak kesalahan | Panduan Git pemula, *pair programming*, tugas awal berskala kecil |
+| 1 | Anggota pemula belum menguasai Git/Next.js & Supabase | Pekerjaan lambat, banyak kesalahan | Panduan Git pemula, *pair programming*, tugas awal berskala kecil |
 | 2 | Logika bentrok jadwal salah | Peminjaman ganda, inti sistem gagal | Pengecekan ulang saat persetujuan, uji otomatis, uji manual saat Sprint Review |
 | 3 | Lingkup membengkak | Fitur inti tidak selesai | Batasan lingkup jelas, prioritas oleh Product Owner |
 | 4 | Waktu tidak cukup | Sprint tidak tercapai | Prioritas *must/should*, fitur kecil, pemantauan mingguan |
@@ -93,7 +93,7 @@ Rincian setiap sprint ditetapkan pada Sprint Planning dan menyesuaikan arahan do
 ## 10. Aturan Kerja dan Peralatan
 
 - **Metode:** Agile Scrum dengan sprint mingguan, pertemuan rutin, Sprint Review, dan Retrospektif.
-- **Peralatan:** Git, GitHub (Issues, Projects, Pull Request), Python, Django, editor kode pilihan masing-masing.
+- **Peralatan:** Git, GitHub (Issues, Projects, Pull Request), TypeScript, Next.js, Supabase, editor kode pilihan masing-masing.
 - **Alur cabang:** `main` (stabil) ← `dev` ← `feature/*`; tanpa *push* langsung ke `main` untuk kode aplikasi.
 - **Pesan commit:** awalan `feat:`, `fix:`, `docs:`, `chore:`.
 - **Dokumentasi:** hasil tiap sprint disimpan di `docs/sprint-N/`.
