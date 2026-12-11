@@ -120,10 +120,10 @@ Prioritas: **Must** (wajib untuk alur inti), **Should** (diutamakan), **Could** 
 | ID | Halaman | Pengguna | Elemen utama | Prioritas | Status mockup |
 |---|---|---|---|---|---|
 | M14 | Dashboard admin | Admin | Ringkasan jumlah pengguna, barang, dan transaksi per status | Should | Belum |
-| M15 | Kelola kategori | Admin | Daftar kategori, tambah, ubah, hapus | Could | Belum (memakai Django Admin) |
-| M16 | Moderasi akun dan barang | Admin | Daftar akun dan barang, tombol nonaktifkan | Could | Belum (memakai Django Admin) |
+| M15 | Kelola kategori | Admin | Daftar kategori, tambah, ubah, hapus | Could | Sudah (`/admin-panel/kategori`) |
+| M16 | Moderasi akun dan barang | Admin | Daftar akun dan barang, tombol nonaktifkan | Could | Sudah (`/admin-panel/moderasi`) |
 
-> Halaman M15 dan M16 direncanakan memakai **Django Admin** bawaan sehingga cukup digambarkan sederhana, tidak didesain ulang.
+> Halaman M15 dan M16 sudah diimplementasikan sebagai halaman admin khusus di Next.js (`/admin-panel/kategori` dan `/admin-panel/moderasi`).
 
 **Ringkasan:** 16 halaman: 10 Must, 4 Should, 2 Could. Kerangka mobile dibuat untuk 10 halaman Must. Per dokumen ini, 10 halaman Must sudah dimockupkan; 4 Should dan 2 Could belum.
 
