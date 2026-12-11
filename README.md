@@ -110,7 +110,7 @@ Status akhir (Selesai, Ditolak, Dibatalkan) tidak bisa kembali ke status sebelum
 
 <h2 align="center"><img src="assets/header-teknologi.svg" alt="Teknologi" width="100%"></h2>
 
-<img src="assets/teknologi.svg" alt="Python, Django (template HTML), HTML/CSS/JavaScript, SQLite saat pengembangan (MySQL bila diwajibkan), Git dan GitHub." width="100%">
+<img src="assets/teknologi.svg" alt="TypeScript, Next.js (App Router), Tailwind CSS v4, Supabase (PostgreSQL, Auth, Storage), Git dan GitHub." width="100%">
 
 <img src="assets/divider.svg" alt="" width="100%" height="18">
 
