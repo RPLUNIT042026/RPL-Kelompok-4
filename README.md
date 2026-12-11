@@ -103,14 +103,20 @@ Status akhir (Selesai, Ditolak, Dibatalkan) tidak bisa kembali ke status sebelum
 
 <h2 align="center"><img src="assets/header-roadmap.svg" alt="Roadmap" width="100%"></h2>
 
-<img src="assets/roadmap.svg" alt="Sprint 1 (selesai): repositori, profil kelompok, profil project, project charter. Sprint 2 (berjalan): perancangan sistem dengan use case, activity, class, sequence, dan state machine diagram. Sprint 3 (direncanakan): akun dan peran pengguna, CRUD barang dan katalog, pencarian dan filter, pengajuan dan cek bentrok. Sprint 4 (direncanakan): persetujuan dan status, serah-terima dan pengembalian, riwayat, ulasan, admin, pengujian, demo." width="100%">
+<img src="assets/roadmap.svg" alt="Sprint 1: repositori, profil kelompok, profil project, project charter. Sprint 2: perancangan sistem dengan use case, activity, class, sequence, dan state machine diagram. Sprint 3: akun dan peran pengguna, CRUD barang dan katalog, pencarian dan filter, pengajuan dan cek bentrok. Sprint 4: implementasi aplikasi BorrowMate menggunakan Next.js dan Supabase, mencakup autentikasi, katalog dan pengajuan, manajemen barang, transaksi, ulasan, notifikasi, panel admin, database, dan pengujian." width="100%">
 
 > [!TIP]
-> Rencana Sprint 2 sampai 4 masih awal. Rinciannya ditetapkan saat Sprint Planning masing-masing sprint, mengikuti arahan dosen.
+> Dokumen dan implementasi setiap sprint dapat dibuka melalui bagian dokumentasi sprint di bawah.
 
 <h2 align="center"><img src="assets/header-teknologi.svg" alt="Teknologi" width="100%"></h2>
 
-<img src="assets/teknologi.svg" alt="TypeScript, Next.js (App Router), Tailwind CSS v4, Supabase (PostgreSQL, Auth, Storage), Git dan GitHub." width="100%">
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-15-black?logo=next.js" alt="Next.js 15">
+  <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4">
+  <img src="https://img.shields.io/badge/Supabase-PostgreSQL%20%7C%20Auth%20%7C%20Storage-3FCF8E?logo=supabase&logoColor=white" alt="Supabase">
+  <img src="https://img.shields.io/badge/Git%20%26%20GitHub-Version%20Control-181717?logo=github&logoColor=white" alt="Git dan GitHub">
+</p>
 
 <img src="assets/divider.svg" alt="" width="100%" height="18">
 
@@ -135,6 +141,27 @@ Status akhir (Selesai, Ditolak, Dibatalkan) tidak bisa kembali ke status sebelum
     <td align="center" width="20%"><a href="Sprint-2/class-diagram.md"><img src="assets/dokumen-class.svg" alt="Class Diagram" width="100%"></a></td>
     <td align="center" width="20%"><a href="Sprint-2/sequence-diagram.md"><img src="assets/dokumen-sequence.svg" alt="Sequence Diagram" width="100%"></a></td>
     <td align="center" width="20%"><a href="Sprint-2/state-machine-diagram.md"><img src="assets/dokumen-state.svg" alt="State Machine Diagram" width="100%"></a></td>
+  </tr>
+</table>
+
+<img src="assets/divider.svg" alt="" width="100%" height="18">
+
+<h2 align="center"><img src="assets/sprint4-header.svg" alt="Dokumen Sprint 4" width="100%"></h2>
+
+<table align="center" width="100%">
+  <tr>
+    <td align="center" width="25%">
+      <a href="Sprint-4/borrowmate-nextjs/README.md"><img src="assets/sprint4-dokumentasi-aplikasi.svg" alt="Dokumentasi Aplikasi — panduan penggunaan dan ringkasan fitur BorrowMate" width="100%"></a>
+    </td>
+    <td align="center" width="25%">
+      <a href="Sprint-4/borrowmate-nextjs/src/app/"><img src="assets/sprint4-source-code.svg" alt="Source Code — implementasi aplikasi Next.js 15 dan TypeScript" width="100%"></a>
+    </td>
+    <td align="center" width="25%">
+      <a href="Sprint-4/borrowmate-nextjs/supabase/migrations/0001_borrowmate_schema.sql"><img src="assets/sprint4-database.svg" alt="Database — struktur PostgreSQL, Row Level Security, dan fungsi database" width="100%"></a>
+    </td>
+    <td align="center" width="25%">
+      <a href="Sprint-4/borrowmate-nextjs/tests/domain.test.mjs"><img src="assets/sprint4-pengujian.svg" alt="Pengujian — validasi aturan dan logika domain" width="100%"></a>
+    </td>
   </tr>
 </table>
 
